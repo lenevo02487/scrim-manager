@@ -46,7 +46,9 @@ tr:first-child td{background:rgba(255,214,10,.08)}
 <div class="card">
 <h2>1. Points Table</h2>
 <p class="hint">Upload a result screenshot, or type position + kills manually. Placement: 1st=10, 2nd=6, 3rd=5, 4th=4, 5th=3, 6th=2, 7–8th=1, each kill=1.</p>
-<input type="file" id="shot" accept="image/*">
+<label for="shot" style="display:block;background:linear-gradient(90deg,#e63946,#ff7b00);color:#fff;font-weight:800;text-align:center;padding:16px;border-radius:14px;cursor:pointer;font-size:17px">📸 Upload Result Screenshot</label>
+<input type="file" id="shot" accept="image/*" style="display:none">
+<img id="shotPreview" style="width:100%;border-radius:14px;margin-top:14px;display:none">
 <div id="ocrStatus"></div>
 <div id="rows" style="margin-top:16px"></div>
 <button class="ghost" onclick="addRow()">+ Add Team</button>
@@ -103,8 +105,10 @@ function calc(){
 calc();
 document.getElementById('shot').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
+  const pv=document.getElementById('shotPreview');pv.src=URL.createObjectURL(f);pv.style.display='block';
   const st=document.getElementById('ocrStatus');st.textContent='Reading screenshot…';
   try{
+    if(typeof Tesseract==='undefined')throw new Error('ocr-not-loaded');
     const {data}=await Tesseract.recognize(f,'eng');
     const lines=data.text.split('\n').map(s=>s.trim()).filter(Boolean);
     let added=0;
