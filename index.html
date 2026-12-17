@@ -195,7 +195,7 @@ function bookSlot(){
   if(!team||n<1||n>16){alert('Team name and slot 1-16 please');return;}
   if(slots[n]){alert('Slot '+n+' already booked by '+slots[n]);return;}
   slots[n]=team;renderSlots();
-window._bgImg=new Image();window._bgImg.src='bg.webp';
+window._bgImg=new Image();window._bgImg.src='poster-bg.webp';
   document.getElementById('slotTeam').value='';document.getElementById('slotNo').value='';
 }
 function copySlots(){
@@ -203,5 +203,5 @@ function copySlots(){
   navigator.clipboard.writeText(txt);alert('Slot list copied — paste it in your group.');
 }
 renderSlots();
-window._bgImg=new Image();window._bgImg.src='bg.webp';
+window._bgImg=new Image();window._bgImg.src='poster-bg.webp';
 </script></body></html>
