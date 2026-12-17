@@ -1,54 +1,60 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scrim Manager — Points Table, Poster & Slots</title>
+<title>Scrim Manager — Winner Winner Points Table</title>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(1000px 500px at 80% -10%,#3b1055 0%,transparent 60%),radial-gradient(800px 400px at 0% 20%,#0b2a4a 0%,transparent 55%),#0a0a10;color:#f5f5f7;line-height:1.55}
+body{background:
+ radial-gradient(900px 450px at 85% -5%,rgba(242,169,0,.28) 0%,transparent 60%),
+ radial-gradient(700px 400px at 0% 25%,rgba(90,107,58,.35) 0%,transparent 55%),
+ repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 14px,transparent 14px 28px),
+ #101208;color:#f5f2e8;line-height:1.55}
 .wrap{max-width:760px;margin:0 auto;padding:44px 18px 64px}
-.tag{display:inline-block;background:linear-gradient(90deg,#e63946,#ff7b00);color:#fff;font-weight:800;font-size:12px;padding:5px 14px;border-radius:999px;letter-spacing:1px}
-h1{font-size:clamp(34px,8vw,56px);line-height:1.08;margin:16px 0 12px}
-h1 span{background:linear-gradient(90deg,#ffd60a,#ff7b00);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{font-size:18px;color:#c9c9d1;max-width:600px}
+.tag{display:inline-block;background:#f2a900;color:#141005;font-weight:900;font-size:12px;padding:6px 14px;border-radius:4px;letter-spacing:2px;transform:skewX(-8deg)}
+h1{font-size:clamp(36px,9vw,60px);line-height:1.05;margin:16px 0 12px;text-transform:uppercase;letter-spacing:.5px}
+h1 span{color:#f2a900;text-shadow:0 0 28px rgba(242,169,0,.45)}
+.sub{font-size:18px;color:#d8d2bd;max-width:600px}
 .feats{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
-.feat{flex:1;min-width:160px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px}
-.feat b{display:block;font-size:17px;margin-bottom:4px}.feat small{color:#a8a8b5}
-.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;margin-top:22px}
-h2{font-size:22px;margin-bottom:6px}.hint{color:#a8a8b5;font-size:14px;margin-bottom:16px}
+.feat{flex:1;min-width:160px;background:linear-gradient(160deg,rgba(242,169,0,.14),rgba(255,255,255,.03));border:1px solid rgba(242,169,0,.35);border-radius:8px;padding:16px}
+.feat b{display:block;font-size:17px;margin-bottom:4px;color:#ffd34d}.feat small{color:#b9b39c}
+.card{background:rgba(20,22,12,.82);border:1px solid rgba(242,169,0,.28);border-left:6px solid #f2a900;border-radius:10px;padding:22px;margin-top:22px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+h2{font-size:23px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.hint{color:#b9b39c;font-size:14px;margin-bottom:16px}
 .row{display:flex;gap:8px;margin-bottom:10px}
-input,select{background:#14141c;border:1px solid #33333f;border-radius:10px;color:#f5f5f7;padding:12px;font-size:15px;width:100%}
+input{background:#171a0e;border:1px solid #4a4d33;border-radius:6px;color:#f5f2e8;padding:12px;font-size:15px;width:100%}
 input.name{flex:2}input.num{flex:1;min-width:70px}
-button{background:linear-gradient(90deg,#ffd60a,#ff7b00);color:#111;border:0;font-weight:800;padding:13px 22px;border-radius:999px;font-size:15px;cursor:pointer;margin:4px 6px 4px 0}
-button.ghost{background:#26262f;color:#f5f5f7}
-table{width:100%;border-collapse:collapse;margin-top:18px;background:#12121a;border-radius:14px;overflow:hidden}
-th,td{padding:12px;text-align:left;border-bottom:1px solid #26262f}
-th{color:#ffd60a;font-size:12px;letter-spacing:1px}
-td.pts{font-weight:800;color:#2ecc71;font-size:17px}
-tr:first-child td{background:rgba(255,214,10,.08)}
-.price{text-align:center;border:2px solid #ffd60a}
-.price b{font-size:42px}.price s{color:#9a9aa5;font-size:20px}
-#poster{width:100%;border-radius:14px;margin-top:16px;display:none}
-.slot{display:flex;justify-content:space-between;background:#12121a;border:1px solid #26262f;border-radius:12px;padding:12px 16px;margin-bottom:8px}
-.slot b{color:#ffd60a}
-.note{color:#8b8b98;font-size:13px;margin-top:18px;text-align:center}
-#ocrStatus{color:#ffd60a;font-size:14px;margin-top:10px}
+button{background:#f2a900;color:#141005;border:0;font-weight:900;padding:13px 22px;border-radius:6px;font-size:15px;cursor:pointer;margin:4px 6px 4px 0;text-transform:uppercase;letter-spacing:.5px;transform:skewX(-6deg)}
+button.ghost{background:#2c2f1c;color:#f5f2e8}
+table{width:100%;border-collapse:collapse;margin-top:18px;background:#14160c;border-radius:8px;overflow:hidden}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #33361f}
+th{color:#f2a900;font-size:12px;letter-spacing:1.5px}
+td.pts{font-weight:900;color:#ffd34d;font-size:18px}
+tr:first-child td{background:rgba(242,169,0,.14)}
+.price{text-align:center;border:2px solid #f2a900}
+.price b{font-size:44px;color:#ffd34d}.price s{color:#9a957e;font-size:20px}
+#poster{width:100%;border-radius:10px;margin-top:16px;display:none;border:2px solid rgba(242,169,0,.5)}
+.slot{display:flex;justify-content:space-between;background:#14160c;border:1px solid #33361f;border-radius:8px;padding:12px 16px;margin-bottom:8px}
+.slot b{color:#ffd34d}
+.note{color:#8f8a72;font-size:13px;margin-top:18px;text-align:center}
+#ocrStatus{color:#ffd34d;font-size:14px;margin-top:10px}
+.upload{display:block;background:linear-gradient(90deg,#f2a900,#ff7b00);color:#141005;font-weight:900;text-align:center;padding:17px;border-radius:8px;cursor:pointer;font-size:17px;text-transform:uppercase;letter-spacing:.5px}
 </style></head><body><div class="wrap">
-<span class="tag">FOR SCRIM & TOURNAMENT ORGANIZERS</span>
-<h1>Points table, poster & slots — <span>in 10 seconds.</span></h1>
-<p class="sub">Stop counting points by hand for 2 hours every night. Upload the result screenshot, get the ranked points table and a ready-to-post poster instantly.</p>
+<span class="tag">🪖 FOR SCRIM & TOURNAMENT ORGANIZERS</span>
+<h1>Winner winner,<br><span>points table ready.</span></h1>
+<p class="sub">Drop the result screenshot, get the ranked points table, a battle-ready result poster and slot booking — in 10 seconds. No more 2 hours of manual counting every night.</p>
 <div class="feats">
 <div class="feat"><b>📸 Screenshot to Table</b><small>Upload match result, points read automatically</small></div>
-<div class="feat"><b>🏆 Result Poster</b><small>One tap, share-ready winner poster</small></div>
-<div class="feat"><b>🎟️ Slot Booking</b><small>Teams book slots, list ready for room ID</small></div>
+<div class="feat"><b>🏆 Winner Poster</b><small>One tap, share-ready champion poster</small></div>
+<div class="feat"><b>🎟️ Slot Booking</b><small>Teams claim slots, ready list for room ID</small></div>
 </div>
 
 <div class="card">
-<h2>1. Points Table</h2>
+<h2>🎯 1. Points Table</h2>
 <p class="hint">Upload a result screenshot, or type position + kills manually. Placement: 1st=10, 2nd=6, 3rd=5, 4th=4, 5th=3, 6th=2, 7–8th=1, each kill=1.</p>
-<label for="shot" style="display:block;background:linear-gradient(90deg,#e63946,#ff7b00);color:#fff;font-weight:800;text-align:center;padding:16px;border-radius:14px;cursor:pointer;font-size:17px">📸 Upload Result Screenshot</label>
+<label for="shot" class="upload">📸 Upload Result Screenshot</label>
 <input type="file" id="shot" accept="image/*" style="display:none">
-<img id="shotPreview" style="width:100%;border-radius:14px;margin-top:14px;display:none">
+<img id="shotPreview" style="width:100%;border-radius:10px;margin-top:14px;display:none">
 <div id="ocrStatus"></div>
 <div id="rows" style="margin-top:16px"></div>
 <button class="ghost" onclick="addRow()">+ Add Team</button>
@@ -57,15 +63,15 @@ tr:first-child td{background:rgba(255,214,10,.08)}
 </div>
 
 <div class="card">
-<h2>2. Result Poster</h2>
-<p class="hint">Your points table, turned into a poster for WhatsApp, Discord and Instagram.</p>
+<h2>🏆 2. Winner Poster</h2>
+<p class="hint">Your points table as a PUBG-style champion poster for WhatsApp, Discord and Instagram.</p>
 <button onclick="makePoster()">Make Poster</button>
 <button class="ghost" onclick="downloadPoster()">Download Poster</button>
 <canvas id="poster" width="1080" height="1350"></canvas>
 </div>
 
 <div class="card">
-<h2>3. Slot Booking</h2>
+<h2>🎟️ 3. Slot Booking</h2>
 <p class="hint">Tonight's scrim — 16 slots. Teams claim a slot, you get the ready list.</p>
 <div class="row"><input class="name" id="slotTeam" placeholder="Team name"><input class="num" id="slotNo" type="number" placeholder="Slot 1-16"></div>
 <button onclick="bookSlot()">Book Slot</button>
@@ -74,11 +80,11 @@ tr:first-child td{background:rgba(255,214,10,.08)}
 </div>
 
 <div class="card price">
-<div>Organizer Plan — everything unlimited</div>
+<div>ORGANIZER PLAN — EVERYTHING UNLIMITED</div>
 <b>₹299</b><span>/month</span> <s>₹599</s>
 <p class="hint" style="margin-top:8px">Launch offer for the first 50 organizers. Cancel anytime.</p>
 </div>
-<p class="note">Scrim Manager — built for clan scrims and small tournaments. Not affiliated with PUBG or BGMI.</p>
+<p class="note">Scrim Manager — built for clan scrims and small tournaments. Fan-made tool, not affiliated with PUBG or BGMI.</p>
 </div>
 <script>
 const place={1:10,2:6,3:5,4:4,5:3,6:2,7:1,8:1};
@@ -124,30 +130,49 @@ document.getElementById('shot').addEventListener('change',async e=>{
 function makePoster(){
   if(!ranked.length)calc();
   const c=document.getElementById('poster'),x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#1a0533');g.addColorStop(.55,'#0a0a14');g.addColorStop(1,'#3d0a1e');
+  const g=x.createLinearGradient(0,0,0,1350);
+  g.addColorStop(0,'#2a2005');g.addColorStop(.45,'#12130a');g.addColorStop(1,'#050604');
   x.fillStyle=g;x.fillRect(0,0,1080,1350);
-  x.textAlign='center';x.fillStyle='#ffd60a';x.font='800 44px system-ui';
-  x.fillText('🏆 SCRIM RESULTS 🏆',540,110);
-  x.fillStyle='#fff';x.font='700 30px system-ui';
-  x.fillText('Points Table — Tonight',540,165);
-  ranked.slice(0,10).forEach((t,i)=>{
-    const y=260+i*98;
-    x.fillStyle=i===0?'rgba(255,214,10,.16)':'rgba(255,255,255,.06)';
-    x.beginPath();x.roundRect(90,y-52,900,82,18);x.fill();
-    x.textAlign='left';x.fillStyle=i===0?'#ffd60a':'#fff';x.font='800 40px system-ui';
-    x.fillText((i===0?'👑 ':'#'+(i+1)+' ')+t.name,130,y+4);
-    x.textAlign='right';x.fillStyle='#2ecc71';x.font='800 44px system-ui';
-    x.fillText(t.pts+' PTS',950,y+4);
-    x.fillStyle='#a8a8b5';x.font='500 24px system-ui';
-    x.fillText(t.kills+' kills',950,y+36);
+  // diagonal hazard stripes top and bottom
+  x.save();x.fillStyle='#f2a900';
+  for(let i=-4;i<16;i++){x.save();x.translate(i*110,0);x.transform(1,0,-.6,1,0,0);x.fillRect(0,0,52,26);x.restore();}
+  for(let i=-4;i<16;i++){x.save();x.translate(i*110,1324);x.transform(1,0,-.6,1,0,0);x.fillRect(0,0,52,26);x.restore();}
+  x.restore();
+  // glow behind winner
+  const rg=x.createRadialGradient(540,330,40,540,330,430);
+  rg.addColorStop(0,'rgba(242,169,0,.5)');rg.addColorStop(1,'rgba(242,169,0,0)');
+  x.fillStyle=rg;x.fillRect(0,0,1080,800);
+  x.textAlign='center';
+  x.fillStyle='#f2a900';x.font='900 40px system-ui';
+  x.fillText('🪖 SCRIM RESULTS 🪖',540,105);
+  x.fillStyle='#fff';x.font='900 64px system-ui';
+  x.fillText('WINNER WINNER',540,180);
+  const w=ranked[0];
+  x.font='110px system-ui';x.fillText('🏆',540,320);
+  x.fillStyle='#ffd34d';x.font='900 76px system-ui';
+  x.fillText(w.name.toUpperCase(),540,430);
+  x.fillStyle='#fff';x.font='800 40px system-ui';
+  x.fillText(w.pts+' POINTS  •  '+w.kills+' KILLS  •  #'+w.pos+' FINISH',540,492);
+  x.strokeStyle='rgba(242,169,0,.7)';x.lineWidth=3;
+  x.beginPath();x.moveTo(140,545);x.lineTo(940,545);x.stroke();
+  ranked.slice(1,9).forEach((t,i)=>{
+    const y=640+i*82;
+    x.fillStyle='rgba(255,255,255,.06)';
+    x.beginPath();x.roundRect(110,y-46,860,68,12);x.fill();
+    x.textAlign='left';x.fillStyle='#fff';x.font='800 36px system-ui';
+    x.fillText('#'+(i+2)+'  '+t.name,150,y+2);
+    x.textAlign='right';x.fillStyle='#ffd34d';x.font='900 40px system-ui';
+    x.fillText(t.pts+' PTS',930,y+2);
+    x.fillStyle='#a8a48c';x.font='500 23px system-ui';
+    x.fillText(t.kills+' kills',930,y+32);
   });
-  x.textAlign='center';x.fillStyle='#8b8b98';x.font='500 26px system-ui';
-  x.fillText('Made with Scrim Manager',540,1300);
+  x.textAlign='center';x.fillStyle='#8f8a72';x.font='600 27px system-ui';
+  x.fillText('⚔️ Made with Scrim Manager ⚔️',540,1290);
   c.style.display='block';
 }
 function downloadPoster(){
   makePoster();
-  const a=document.createElement('a');a.download='scrim-results.png';
+  const a=document.createElement('a');a.download='scrim-winner-poster.png';
   a.href=document.getElementById('poster').toDataURL('image/png');a.click();
 }
 const slots={};
