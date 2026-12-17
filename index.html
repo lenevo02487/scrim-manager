@@ -10,7 +10,11 @@ body{background:
  radial-gradient(700px 400px at 0% 25%,rgba(90,107,58,.35) 0%,transparent 55%),
  repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 14px,transparent 14px 28px),
  #101208;color:#f5f2e8;line-height:1.55}
-.wrap{max-width:760px;margin:0 auto;padding:44px 18px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
+.hero{margin:0 -18px 8px;position:relative}
+.hero img{width:100%;display:block;max-height:78vh;object-fit:cover;object-position:top}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(8,9,4,.88) 82%,#101208 100%)}
+.hero .cap{position:absolute;left:18px;right:18px;bottom:14px}
 .tag{display:inline-block;background:#f2a900;color:#141005;font-weight:900;font-size:12px;padding:6px 14px;border-radius:4px;letter-spacing:2px;transform:skewX(-8deg)}
 h1{font-size:clamp(36px,9vw,60px);line-height:1.05;margin:16px 0 12px;text-transform:uppercase;letter-spacing:.5px}
 h1 span{color:#f2a900;text-shadow:0 0 28px rgba(242,169,0,.45)}
@@ -40,8 +44,10 @@ tr:first-child td{background:rgba(242,169,0,.14)}
 #ocrStatus{color:#ffd34d;font-size:14px;margin-top:10px}
 .upload{display:block;background:linear-gradient(90deg,#f2a900,#ff7b00);color:#141005;font-weight:900;text-align:center;padding:17px;border-radius:8px;cursor:pointer;font-size:17px;text-transform:uppercase;letter-spacing:.5px}
 </style></head><body><div class="wrap">
+<div class="hero"><img src="bg.webp" alt="Battle royale drop"><div class="shade"></div><div class="cap">
 <span class="tag">🪖 FOR SCRIM & TOURNAMENT ORGANIZERS</span>
 <h1>Winner winner,<br><span>points table ready.</span></h1>
+</div></div>
 <p class="sub">Drop the result screenshot, get the ranked points table, a battle-ready result poster and slot booking — in 10 seconds. No more 2 hours of manual counting every night.</p>
 <div class="feats">
 <div class="feat"><b>📸 Screenshot to Table</b><small>Upload match result, points read automatically</small></div>
@@ -131,7 +137,8 @@ function makePoster(){
   if(!ranked.length)calc();
   const c=document.getElementById('poster'),x=c.getContext('2d');
   const g=x.createLinearGradient(0,0,0,1350);
-  g.addColorStop(0,'#2a2005');g.addColorStop(.45,'#12130a');g.addColorStop(1,'#050604');
+  g.addColorStop(0,'rgba(20,14,2,.55)');g.addColorStop(.45,'rgba(10,10,6,.82)');g.addColorStop(1,'rgba(5,6,4,.96)');
+  if(window._bgImg&&window._bgImg.complete){x.drawImage(window._bgImg,0,0,1080,1350);}
   x.fillStyle=g;x.fillRect(0,0,1080,1350);
   // diagonal hazard stripes top and bottom
   x.save();x.fillStyle='#f2a900';
@@ -145,18 +152,18 @@ function makePoster(){
   x.textAlign='center';
   x.fillStyle='#f2a900';x.font='900 40px system-ui';
   x.fillText('🪖 SCRIM RESULTS 🪖',540,105);
-  x.fillStyle='#fff';x.font='900 64px system-ui';
-  x.fillText('WINNER WINNER',540,180);
+  x.fillStyle='#fff';x.font='900 84px system-ui';
+  x.fillText('WINNER WINNER',540,195);
   const w=ranked[0];
-  x.font='110px system-ui';x.fillText('🏆',540,320);
-  x.fillStyle='#ffd34d';x.font='900 76px system-ui';
-  x.fillText(w.name.toUpperCase(),540,430);
+  x.font='150px system-ui';x.fillText('🏆',540,360);
+  x.fillStyle='#ffd34d';x.font='900 96px system-ui';
+  x.fillText(w.name.toUpperCase(),540,478);
   x.fillStyle='#fff';x.font='800 40px system-ui';
-  x.fillText(w.pts+' POINTS  •  '+w.kills+' KILLS  •  #'+w.pos+' FINISH',540,492);
+  x.fillText(w.pts+' POINTS  •  '+w.kills+' KILLS  •  #'+w.pos+' FINISH',540,545);
   x.strokeStyle='rgba(242,169,0,.7)';x.lineWidth=3;
-  x.beginPath();x.moveTo(140,545);x.lineTo(940,545);x.stroke();
+  x.beginPath();x.moveTo(140,590);x.lineTo(940,590);x.stroke();
   ranked.slice(1,9).forEach((t,i)=>{
-    const y=640+i*82;
+    const y=700+i*86;
     x.fillStyle='rgba(255,255,255,.06)';
     x.beginPath();x.roundRect(110,y-46,860,68,12);x.fill();
     x.textAlign='left';x.fillStyle='#fff';x.font='800 36px system-ui';
@@ -187,6 +194,7 @@ function bookSlot(){
   if(!team||n<1||n>16){alert('Team name and slot 1-16 please');return;}
   if(slots[n]){alert('Slot '+n+' already booked by '+slots[n]);return;}
   slots[n]=team;renderSlots();
+window._bgImg=new Image();window._bgImg.src='bg.webp';
   document.getElementById('slotTeam').value='';document.getElementById('slotNo').value='';
 }
 function copySlots(){
@@ -194,4 +202,5 @@ function copySlots(){
   navigator.clipboard.writeText(txt);alert('Slot list copied — paste it in your group.');
 }
 renderSlots();
+window._bgImg=new Image();window._bgImg.src='bg.webp';
 </script></body></html>
