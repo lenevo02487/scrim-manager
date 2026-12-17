@@ -1,36 +1,86 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scrim Manager — Points Table Demo</title>
+<title>Scrim Manager — Points Table, Poster & Slots</title>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{background:#0d0d12;color:#f5f5f7;padding:32px 16px 56px}
-.wrap{max-width:680px;margin:0 auto}
-.tag{display:inline-block;background:#e63946;color:#fff;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
-h1{font-size:34px;margin:14px 0 8px}h1 span{color:#ffd60a}
-.sub{color:#c9c9d1;margin-bottom:22px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:radial-gradient(1000px 500px at 80% -10%,#3b1055 0%,transparent 60%),radial-gradient(800px 400px at 0% 20%,#0b2a4a 0%,transparent 55%),#0a0a10;color:#f5f5f7;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:44px 18px 64px}
+.tag{display:inline-block;background:linear-gradient(90deg,#e63946,#ff7b00);color:#fff;font-weight:800;font-size:12px;padding:5px 14px;border-radius:999px;letter-spacing:1px}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.08;margin:16px 0 12px}
+h1 span{background:linear-gradient(90deg,#ffd60a,#ff7b00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:18px;color:#c9c9d1;max-width:600px}
+.feats{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.feat{flex:1;min-width:160px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px}
+.feat b{display:block;font-size:17px;margin-bottom:4px}.feat small{color:#a8a8b5}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;margin-top:22px}
+h2{font-size:22px;margin-bottom:6px}.hint{color:#a8a8b5;font-size:14px;margin-bottom:16px}
 .row{display:flex;gap:8px;margin-bottom:10px}
-input{background:#17171f;border:1px solid #33333f;border-radius:10px;color:#f5f5f7;padding:12px;font-size:15px}
+input,select{background:#14141c;border:1px solid #33333f;border-radius:10px;color:#f5f5f7;padding:12px;font-size:15px;width:100%}
 input.name{flex:2}input.num{flex:1;min-width:70px}
-button{background:#ffd60a;color:#111;border:0;font-weight:800;padding:13px 22px;border-radius:999px;font-size:15px;cursor:pointer}
+button{background:linear-gradient(90deg,#ffd60a,#ff7b00);color:#111;border:0;font-weight:800;padding:13px 22px;border-radius:999px;font-size:15px;cursor:pointer;margin:4px 6px 4px 0}
 button.ghost{background:#26262f;color:#f5f5f7}
-table{width:100%;border-collapse:collapse;margin-top:26px;background:#17171f;border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse;margin-top:18px;background:#12121a;border-radius:14px;overflow:hidden}
 th,td{padding:12px;text-align:left;border-bottom:1px solid #26262f}
-th{color:#ffd60a;font-size:13px;letter-spacing:.5px}
-td.pts{font-weight:800;color:#2ecc71}
-.note{color:#9a9aa5;font-size:13px;margin-top:16px}
+th{color:#ffd60a;font-size:12px;letter-spacing:1px}
+td.pts{font-weight:800;color:#2ecc71;font-size:17px}
+tr:first-child td{background:rgba(255,214,10,.08)}
+.price{text-align:center;border:2px solid #ffd60a}
+.price b{font-size:42px}.price s{color:#9a9aa5;font-size:20px}
+#poster{width:100%;border-radius:14px;margin-top:16px;display:none}
+.slot{display:flex;justify-content:space-between;background:#12121a;border:1px solid #26262f;border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.slot b{color:#ffd60a}
+.note{color:#8b8b98;font-size:13px;margin-top:18px;text-align:center}
+#ocrStatus{color:#ffd60a;font-size:14px;margin-top:10px}
 </style></head><body><div class="wrap">
-<span class="tag">FOR SCRIM ORGANIZERS</span>
-<h1>Points table in <span>10 seconds.</span></h1>
-<p class="sub">Add each team's position and kills. Placement points + kill points are calculated and ranked automatically. No more manual counting, no more fights over points.</p>
-<div id="rows"></div>
+<span class="tag">FOR SCRIM & TOURNAMENT ORGANIZERS</span>
+<h1>Points table, poster & slots — <span>in 10 seconds.</span></h1>
+<p class="sub">Stop counting points by hand for 2 hours every night. Upload the result screenshot, get the ranked points table and a ready-to-post poster instantly.</p>
+<div class="feats">
+<div class="feat"><b>📸 Screenshot to Table</b><small>Upload match result, points read automatically</small></div>
+<div class="feat"><b>🏆 Result Poster</b><small>One tap, share-ready winner poster</small></div>
+<div class="feat"><b>🎟️ Slot Booking</b><small>Teams book slots, list ready for room ID</small></div>
+</div>
+
+<div class="card">
+<h2>1. Points Table</h2>
+<p class="hint">Upload a result screenshot, or type position + kills manually. Placement: 1st=10, 2nd=6, 3rd=5, 4th=4, 5th=3, 6th=2, 7–8th=1, each kill=1.</p>
+<input type="file" id="shot" accept="image/*">
+<div id="ocrStatus"></div>
+<div id="rows" style="margin-top:16px"></div>
 <button class="ghost" onclick="addRow()">+ Add Team</button>
 <button onclick="calc()">Make Points Table</button>
 <table id="tbl" style="display:none"><thead><tr><th>RANK</th><th>TEAM</th><th>POSITION</th><th>KILLS</th><th>POINTS</th></tr></thead><tbody id="body"></tbody></table>
-<p class="note">Demo hai — asal tool me screenshot se points khud padhega, result poster banega aur slot booking bhi hogi. Placement points: 1st=10, 2nd=6, 3rd=5, 4th=4, 5th=3, 6th=2, 7-8th=1, har kill=1 point.</p>
+</div>
+
+<div class="card">
+<h2>2. Result Poster</h2>
+<p class="hint">Your points table, turned into a poster for WhatsApp, Discord and Instagram.</p>
+<button onclick="makePoster()">Make Poster</button>
+<button class="ghost" onclick="downloadPoster()">Download Poster</button>
+<canvas id="poster" width="1080" height="1350"></canvas>
+</div>
+
+<div class="card">
+<h2>3. Slot Booking</h2>
+<p class="hint">Tonight's scrim — 16 slots. Teams claim a slot, you get the ready list.</p>
+<div class="row"><input class="name" id="slotTeam" placeholder="Team name"><input class="num" id="slotNo" type="number" placeholder="Slot 1-16"></div>
+<button onclick="bookSlot()">Book Slot</button>
+<button class="ghost" onclick="copySlots()">Copy Slot List</button>
+<div id="slots" style="margin-top:14px"></div>
+</div>
+
+<div class="card price">
+<div>Organizer Plan — everything unlimited</div>
+<b>₹299</b><span>/month</span> <s>₹599</s>
+<p class="hint" style="margin-top:8px">Launch offer for the first 50 organizers. Cancel anytime.</p>
+</div>
+<p class="note">Scrim Manager — built for clan scrims and small tournaments. Not affiliated with PUBG or BGMI.</p>
 </div>
 <script>
 const place={1:10,2:6,3:5,4:4,5:3,6:2,7:1,8:1};
+let ranked=[];
 function addRow(name='',pos='',kills=''){
   const d=document.createElement('div');d.className='row';
   d.innerHTML=`<input class="name" placeholder="Team name" value="${name}">
@@ -40,15 +90,79 @@ function addRow(name='',pos='',kills=''){
 }
 addRow('Team Alpha',1,12);addRow('Team Bravo',3,9);addRow('Team Charlie',2,7);addRow('Team Delta',5,11);
 function calc(){
-  const teams=[...document.querySelectorAll('#rows .row')].map(r=>{
+  ranked=[...document.querySelectorAll('#rows .row')].map(r=>{
     const name=r.querySelector('.name').value||'Team';
     const pos=+r.querySelector('.pos').value||16;
     const kills=+r.querySelector('.kills').value||0;
     return{name,pos,kills,pts:(place[pos]||0)+kills};
   }).sort((a,b)=>b.pts-a.pts||b.kills-a.kills);
-  document.getElementById('body').innerHTML=teams.map((t,i)=>
-    `<tr><td>#${i+1}</td><td><b>${t.name}</b></td><td>${t.pos}</td><td>${t.kills}</td><td class="pts">${t.pts}</td></tr>`).join('');
+  document.getElementById('body').innerHTML=ranked.map((t,i)=>
+    `<tr><td>${i===0?'👑':'#'+(i+1)}</td><td><b>${t.name}</b></td><td>${t.pos}</td><td>${t.kills}</td><td class="pts">${t.pts}</td></tr>`).join('');
   document.getElementById('tbl').style.display='table';
 }
 calc();
+document.getElementById('shot').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const st=document.getElementById('ocrStatus');st.textContent='Reading screenshot…';
+  try{
+    const {data}=await Tesseract.recognize(f,'eng');
+    const lines=data.text.split('\n').map(s=>s.trim()).filter(Boolean);
+    let added=0;
+    lines.forEach(line=>{
+      const nums=line.match(/\d+/g);if(!nums||nums.length<2)return;
+      const name=line.replace(/[^A-Za-z ]/g,'').trim();
+      if(name.length<3)return;
+      addRow(name.slice(0,24),nums[0],nums[nums.length-1]);added++;
+    });
+    st.textContent=added?`Screenshot read — ${added} team row(s) added below. Check and fix if needed, then tap Make Points Table.`:'Could not read teams clearly — type position + kills manually below.';
+  }catch(err){st.textContent='Screenshot reading failed — type position + kills manually below.';}
+});
+function makePoster(){
+  if(!ranked.length)calc();
+  const c=document.getElementById('poster'),x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#1a0533');g.addColorStop(.55,'#0a0a14');g.addColorStop(1,'#3d0a1e');
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.textAlign='center';x.fillStyle='#ffd60a';x.font='800 44px system-ui';
+  x.fillText('🏆 SCRIM RESULTS 🏆',540,110);
+  x.fillStyle='#fff';x.font='700 30px system-ui';
+  x.fillText('Points Table — Tonight',540,165);
+  ranked.slice(0,10).forEach((t,i)=>{
+    const y=260+i*98;
+    x.fillStyle=i===0?'rgba(255,214,10,.16)':'rgba(255,255,255,.06)';
+    x.beginPath();x.roundRect(90,y-52,900,82,18);x.fill();
+    x.textAlign='left';x.fillStyle=i===0?'#ffd60a':'#fff';x.font='800 40px system-ui';
+    x.fillText((i===0?'👑 ':'#'+(i+1)+' ')+t.name,130,y+4);
+    x.textAlign='right';x.fillStyle='#2ecc71';x.font='800 44px system-ui';
+    x.fillText(t.pts+' PTS',950,y+4);
+    x.fillStyle='#a8a8b5';x.font='500 24px system-ui';
+    x.fillText(t.kills+' kills',950,y+36);
+  });
+  x.textAlign='center';x.fillStyle='#8b8b98';x.font='500 26px system-ui';
+  x.fillText('Made with Scrim Manager',540,1300);
+  c.style.display='block';
+}
+function downloadPoster(){
+  makePoster();
+  const a=document.createElement('a');a.download='scrim-results.png';
+  a.href=document.getElementById('poster').toDataURL('image/png');a.click();
+}
+const slots={};
+function renderSlots(){
+  document.getElementById('slots').innerHTML=Object.keys(slots).sort((a,b)=>a-b)
+    .map(n=>`<div class="slot"><span><b>Slot ${n}</b></span><span>${slots[n]}</span></div>`).join('')
+    ||'<p class="hint">No slots booked yet.</p>';
+}
+function bookSlot(){
+  const team=document.getElementById('slotTeam').value.trim();
+  const n=+document.getElementById('slotNo').value;
+  if(!team||n<1||n>16){alert('Team name and slot 1-16 please');return;}
+  if(slots[n]){alert('Slot '+n+' already booked by '+slots[n]);return;}
+  slots[n]=team;renderSlots();
+  document.getElementById('slotTeam').value='';document.getElementById('slotNo').value='';
+}
+function copySlots(){
+  const txt='🎮 Tonight Scrim Slots\n'+Object.keys(slots).sort((a,b)=>a-b).map(n=>`Slot ${n}: ${slots[n]}`).join('\n');
+  navigator.clipboard.writeText(txt);alert('Slot list copied — paste it in your group.');
+}
+renderSlots();
 </script></body></html>
