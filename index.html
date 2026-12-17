@@ -11,7 +11,7 @@ body{background:
  repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 14px,transparent 14px 28px),
  #101208;color:#f5f2e8;line-height:1.55}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
-.hero{margin:0 -18px 8px;position:relative;height:80svh;min-height:480px;max-height:720px;overflow:hidden}
+.hero{margin:0 -18px 8px;position:relative;height:66svh;min-height:430px;max-height:600px;overflow:hidden}
 .hero img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 30%}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,4,.72) 0%,rgba(8,9,4,.25) 34%,transparent 55%,rgba(8,9,4,.55) 88%,#101208 100%)}
 .hero .cap{position:absolute;left:18px;right:18px;top:22px;z-index:2;text-shadow:0 3px 18px rgba(0,0,0,.85)}
@@ -83,6 +83,55 @@ tr:first-child td{background:rgba(242,169,0,.14)}
 <button onclick="bookSlot()">Book Slot</button>
 <button class="ghost" onclick="copySlots()">Copy Slot List</button>
 <div id="slots" style="margin-top:14px"></div>
+</div>
+
+
+<div class="card">
+<h2>⚔️ How It Works</h2>
+<p class="hint"><b>1.</b> Match khatm, result ka screenshot lo. <b>2.</b> Yahan upload karo — points table khud ban jayegi. <b>3.</b> Winner poster download karke group me daal do. Bas, 10 second.</p>
+<div class="feats">
+<div class="feat"><b>📸 Screenshot Reading</b><small>Result photo se team, position, kills khud padhta hai</small></div>
+<div class="feat"><b>🏆 Chicken Dinner Poster</b><small>Trophy wali tasveer par winner ka naam, share-ready</small></div>
+<div class="feat"><b>🎟️ Slot Booking</b><small>16 slot, duplicate booking rokta hai</small></div>
+<div class="feat"><b>📊 Overall Standings</b><small>Har match jod ke poori raat ki ranking</small></div>
+<div class="feat"><b>🔑 Room ID Maker</b><small>Room ID + password bana ke announcement copy</small></div>
+<div class="feat"><b>📥 CSV Download</b><small>Points table Excel/Sheets ke liye download</small></div>
+</div>
+</div>
+
+<div class="card">
+<h2>📊 4. Overall Standings (All Matches)</h2>
+<p class="hint">Har match ke baad "Add This Match" dabao — points judte jayenge, poori raat ki final ranking khud banegi. Data isi phone/browser me save rehta hai.</p>
+<button onclick="addMatch()">Add This Match to Overall</button>
+<button class="ghost" onclick="resetOverall()">Reset Overall</button>
+<button class="ghost" onclick="downloadCSV()">Download CSV</button>
+<table id="otbl" style="display:none"><thead><tr><th>RANK</th><th>TEAM</th><th>MATCHES</th><th>KILLS</th><th>TOTAL PTS</th></tr></thead><tbody id="obody"></tbody></table>
+<div id="mvp" style="margin-top:14px;color:#ffd34d;font-weight:800"></div>
+</div>
+
+<div class="card">
+<h2>🔑 5. Room ID + Announcement</h2>
+<p class="hint">Room banao, ID-password yahan daalo, poora announcement ek tap me copy karke WhatsApp/Discord group me chipka do.</p>
+<div class="row"><input class="name" id="roomId" placeholder="Room ID"><input class="num" id="roomPass" placeholder="Password"></div>
+<div class="row"><input class="name" id="matchTime" placeholder="Time (e.g. 9:00 PM)"><input class="name" id="mapName" placeholder="Map (Erangel / Miramar)"></div>
+<button onclick="genPass()">Generate Password</button>
+<button onclick="copyAnnounce()">Copy Announcement</button>
+<pre id="announce" style="white-space:pre-wrap;background:#14160c;border:1px solid #33361f;border-radius:8px;padding:14px;margin-top:14px;color:#d8d2bd;font-size:14px"></pre>
+</div>
+
+<div class="card">
+<h2>🎯 Points System</h2>
+<table><thead><tr><th>POSITION</th><th>1ST</th><th>2ND</th><th>3RD</th><th>4TH</th><th>5TH</th><th>6TH</th><th>7–8TH</th><th>KILL</th></tr></thead>
+<tbody><tr><td>Points</td><td>10</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>1</td></tr></tbody></table>
+<p class="hint" style="margin-top:12px">Tie ho toh zyada kills wali team upar — bilkul tournament rule jaisa.</p>
+</div>
+
+<div class="card">
+<h2>❓ Sawal-Jawab</h2>
+<p class="hint"><b>Screenshot galat padhe toh?</b> Har line haath se theek kar sakte ho, table turant dobara banti hai.<br>
+<b>Data kahan jata hai?</b> Kahin nahi — sab isi browser me rehta hai, koi account nahi chahiye.<br>
+<b>Kitni team?</b> Jitni chaho, "+ Add Team" se badhao.<br>
+<b>Poster kahan share hoga?</b> Download karke WhatsApp, Discord, Instagram — kahin bhi.</p>
 </div>
 
 <div class="card price">
@@ -195,6 +244,48 @@ function bookSlot(){
   if(!team||n<1||n>16){alert('Team name and slot 1-16 please');return;}
   if(slots[n]){alert('Slot '+n+' already booked by '+slots[n]);return;}
   slots[n]=team;renderSlots();
+
+let overall=JSON.parse(localStorage.getItem('scrimOverall')||'{}');
+function renderOverall(){
+  const arr=Object.entries(overall).map(([name,v])=>({name,...v})).sort((a,b)=>b.pts-a.pts||b.kills-a.kills);
+  document.getElementById('obody').innerHTML=arr.map((t,i)=>`<tr><td>${i===0?'👑':'#'+(i+1)}</td><td><b>${t.name}</b></td><td>${t.matches}</td><td>${t.kills}</td><td class="pts">${t.pts}</td></tr>`).join('');
+  document.getElementById('otbl').style.display=arr.length?'table':'none';
+  if(arr.length){const m=[...arr].sort((a,b)=>b.kills-a.kills)[0];
+    document.getElementById('mvp').textContent='🔥 MVP (sabse zyada kills): '+m.name+' — '+m.kills+' kills';}
+}
+function addMatch(){
+  if(!ranked.length)calc();
+  ranked.forEach(t=>{const o=overall[t.name]||{matches:0,kills:0,pts:0};
+    o.matches++;o.kills+=t.kills;o.pts+=t.pts;overall[t.name]=o;});
+  localStorage.setItem('scrimOverall',JSON.stringify(overall));renderOverall();
+  alert('Match overall me jud gaya. Total teams: '+Object.keys(overall).length);
+}
+function resetOverall(){overall={};localStorage.removeItem('scrimOverall');renderOverall();
+  document.getElementById('mvp').textContent='';}
+function downloadCSV(){
+  if(!ranked.length)calc();
+  const csv='Rank,Team,Position,Kills,Points\n'+ranked.map((t,i)=>[i+1,t.name,t.pos,t.kills,t.pts].join(',')).join('\n');
+  const a=document.createElement('a');a.download='points-table.csv';
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.click();
+}
+function genPass(){
+  const chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let pw='';
+  for(let i=0;i<6;i++)pw+=chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('roomPass').value=pw;buildAnnounce();
+}
+function buildAnnounce(){
+  const id=document.getElementById('roomId').value||'____';
+  const pw=document.getElementById('roomPass').value||'____';
+  const time=document.getElementById('matchTime').value||'____';
+  const map=document.getElementById('mapName').value||'Erangel';
+  const slotTxt=Object.keys(slots).sort((a,b)=>a-b).map(n=>'Slot '+n+': '+slots[n]).join('\n');
+  const txt='🪖 SCRIM ROOM READY 🪖\n🗺️ Map: '+map+'\n⏰ Time: '+time+'\n🔑 Room ID: '+id+'\n🔐 Password: '+pw+(slotTxt?'\n\n🎟️ Slots:\n'+slotTxt:'')+'\n\nWinner Winner Chicken Dinner! 🍗';
+  document.getElementById('announce').textContent=txt;return txt;
+}
+['roomId','roomPass','matchTime','mapName'].forEach(id=>document.getElementById(id).addEventListener('input',buildAnnounce));
+function copyAnnounce(){navigator.clipboard.writeText(buildAnnounce());alert('Announcement copy ho gaya — group me chipka do.');}
+renderOverall();buildAnnounce();
+
 window._bgImg=new Image();window._bgImg.src='poster-bg.webp';
   document.getElementById('slotTeam').value='';document.getElementById('slotNo').value='';
 }
@@ -203,5 +294,47 @@ function copySlots(){
   navigator.clipboard.writeText(txt);alert('Slot list copied — paste it in your group.');
 }
 renderSlots();
+
+let overall=JSON.parse(localStorage.getItem('scrimOverall')||'{}');
+function renderOverall(){
+  const arr=Object.entries(overall).map(([name,v])=>({name,...v})).sort((a,b)=>b.pts-a.pts||b.kills-a.kills);
+  document.getElementById('obody').innerHTML=arr.map((t,i)=>`<tr><td>${i===0?'👑':'#'+(i+1)}</td><td><b>${t.name}</b></td><td>${t.matches}</td><td>${t.kills}</td><td class="pts">${t.pts}</td></tr>`).join('');
+  document.getElementById('otbl').style.display=arr.length?'table':'none';
+  if(arr.length){const m=[...arr].sort((a,b)=>b.kills-a.kills)[0];
+    document.getElementById('mvp').textContent='🔥 MVP (sabse zyada kills): '+m.name+' — '+m.kills+' kills';}
+}
+function addMatch(){
+  if(!ranked.length)calc();
+  ranked.forEach(t=>{const o=overall[t.name]||{matches:0,kills:0,pts:0};
+    o.matches++;o.kills+=t.kills;o.pts+=t.pts;overall[t.name]=o;});
+  localStorage.setItem('scrimOverall',JSON.stringify(overall));renderOverall();
+  alert('Match overall me jud gaya. Total teams: '+Object.keys(overall).length);
+}
+function resetOverall(){overall={};localStorage.removeItem('scrimOverall');renderOverall();
+  document.getElementById('mvp').textContent='';}
+function downloadCSV(){
+  if(!ranked.length)calc();
+  const csv='Rank,Team,Position,Kills,Points\n'+ranked.map((t,i)=>[i+1,t.name,t.pos,t.kills,t.pts].join(',')).join('\n');
+  const a=document.createElement('a');a.download='points-table.csv';
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.click();
+}
+function genPass(){
+  const chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let pw='';
+  for(let i=0;i<6;i++)pw+=chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('roomPass').value=pw;buildAnnounce();
+}
+function buildAnnounce(){
+  const id=document.getElementById('roomId').value||'____';
+  const pw=document.getElementById('roomPass').value||'____';
+  const time=document.getElementById('matchTime').value||'____';
+  const map=document.getElementById('mapName').value||'Erangel';
+  const slotTxt=Object.keys(slots).sort((a,b)=>a-b).map(n=>'Slot '+n+': '+slots[n]).join('\n');
+  const txt='🪖 SCRIM ROOM READY 🪖\n🗺️ Map: '+map+'\n⏰ Time: '+time+'\n🔑 Room ID: '+id+'\n🔐 Password: '+pw+(slotTxt?'\n\n🎟️ Slots:\n'+slotTxt:'')+'\n\nWinner Winner Chicken Dinner! 🍗';
+  document.getElementById('announce').textContent=txt;return txt;
+}
+['roomId','roomPass','matchTime','mapName'].forEach(id=>document.getElementById(id).addEventListener('input',buildAnnounce));
+function copyAnnounce(){navigator.clipboard.writeText(buildAnnounce());alert('Announcement copy ho gaya — group me chipka do.');}
+renderOverall();buildAnnounce();
+
 window._bgImg=new Image();window._bgImg.src='poster-bg.webp';
 </script></body></html>
