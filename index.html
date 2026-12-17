@@ -46,9 +46,9 @@ tr:first-child td{background:rgba(242,169,0,.14)}
 </style></head><body><div class="wrap">
 <div class="hero"><img src="bg.webp" alt="Battle royale drop"><div class="shade"></div><div class="cap">
 <span class="tag">🪖 FOR SCRIM & TOURNAMENT ORGANIZERS</span>
-<h1>Winner winner,<br><span>points table ready.</span></h1>
+<h1>Winner winner,<br><span>chicken dinner!</span></h1>
 </div></div>
-<p class="sub">Drop the result screenshot, get the ranked points table, a battle-ready result poster and slot booking — in 10 seconds. No more 2 hours of manual counting every night.</p>
+<p class="sub">Points table, winner poster and slot booking — ready in 10 seconds. Drop the result screenshot and serve the chicken dinner. No more 2 hours of manual counting every night.</p>
 <div class="feats">
 <div class="feat"><b>📸 Screenshot to Table</b><small>Upload match result, points read automatically</small></div>
 <div class="feat"><b>🏆 Winner Poster</b><small>One tap, share-ready champion poster</small></div>
@@ -153,9 +153,10 @@ function makePoster(){
   x.fillStyle='#f2a900';x.font='900 40px system-ui';
   x.fillText('🪖 SCRIM RESULTS 🪖',540,105);
   x.fillStyle='#fff';x.font='900 84px system-ui';
-  x.fillText('WINNER WINNER',540,195);
+  x.fillText('WINNER WINNER',540,180);
+  x.fillStyle='#ffd34d';x.font='900 72px system-ui';x.fillText('🍗 CHICKEN DINNER! 🍗',540,262);
   const w=ranked[0];
-  x.font='150px system-ui';x.fillText('🏆',540,360);
+  x.font='130px system-ui';x.fillText('🏆',540,400);
   x.fillStyle='#ffd34d';x.font='900 96px system-ui';
   x.fillText(w.name.toUpperCase(),540,478);
   x.fillStyle='#fff';x.font='800 40px system-ui';
